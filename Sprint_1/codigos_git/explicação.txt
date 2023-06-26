@@ -1,0 +1,1 @@
+Estava quebrando a cabeça pensando em como deixar tudo organizado em pastas e colocar os códigos GIT feitos em outro repositório e então cheguei a conclusão de usar o submódulo.
