@@ -1,0 +1,100 @@
+--Exercícios resolvidos Seção 4: Linguagm SQL - Exercícios - Caso de Estudo "Loja"
+
+--E8- Apresente a query para listar todos os livros publicados após 2014. Ordenar pela coluna cod, em ordem crescente, as linhas.  Atenção às colunas esperadas no resultado final: cod, titulo, autor, editora, valor, publicacao, edicao, idioma;
+    
+    SELECT tbvendedor.cdvdd, tbvendedor.nmvdd
+    FROM tbvendas
+    JOIN tbvendedor ON tbvendedor.cdvdd = tbvendas.cdvdd
+    WHERE status = 'Concluído'
+    GROUP BY tbvendedor.cdvdd, tbvendedor.nmvdd
+    ORDER BY COUNT(cdven) DESC
+    limit 1;
+        
+--E9- Apresente a query para listar os 10 livros mais caros. Ordenar as linhas pela coluna valor, em ordem decrescente.  Atenção às colunas esperadas no resultado final:  titulo, valor. 
+    
+    SELECT tbvendas.cdpro, tbvendas.nmpro
+    FROM tbestoqueproduto
+    JOIN tbvendas ON tbvendas.cdpro = tbvendas.cdpro
+    WHERE dtven BETWEEN '2014-02-03' AND '2018-02-02'
+        AND tbvendas.status = 'Concluído'
+    GROUP BY tbvendas.cdpro, tbvendas.nmpro
+    ORDER BY COUNT(tbvendas.cdpro) DESC
+    LIMIT 1;
+
+--E10- Apresente a query para listar as 5 editoras com mais livros na biblioteca. O resultado deve conter apenas as colunas quantidade, nome, estado e cidade. Ordenar as linhas pela coluna que representa a quantidade de livros em ordem decrescente.
+
+    SELECT tbvendedor.nmvdd AS vendedor,
+           SUM(tbvendas.qtd * tbvendas.vrunt) AS valor_total_vendas,
+           ROUND(SUM(tbvendas.qtd * tbvendas.vrunt) * tbvendedor.perccomissao / 100, 2) AS comissao
+    FROM tbvendedor
+    JOIN tbvendas ON tbvendas.cdvdd = tbvendedor.cdvdd
+    WHERE tbvendas.status = 'Concluído'
+    GROUP BY tbvendedor.nmvdd, tbvendedor.perccomissao
+    ORDER BY comissao DESC;
+
+--E11- Apresente a query para listar a quantidade de livros publicada por cada autor. Ordenar as linhas pela coluna nome (autor), em ordem crescente. Além desta, apresentar as colunas codautor, nascimento e quantidade (total de livros de sua autoria).
+    
+    SELECT cdcli, nmcli, SUM(vrunt * qtd) AS gasto
+    FROM tbvendas
+    WHERE status = 'Concluído'
+    GROUP BY cdcli, nmcli
+    ORDER BY gasto DESC
+    LIMIT 1;
+
+--E12- Apresente a query para listar o nome dos autores que publicaram livros através de editoras NÃO situadas na região sul do Brasil. Ordene o resultado pela coluna nome, em ordem crescente. Não podem haver nomes repetidos em seu retorno.
+ 
+    SELECT tbdependente.cddep, tbdependente.nmdep, tbdependente.dtnasc, vendas.valor_total_vendas
+    FROM tbdependente
+    JOIN tbvendedor ON tbdependente.cdvdd = tbvendedor.cdvdd
+    JOIN (
+        SELECT tbvendedor.cdvdd, SUM(tbvendas.qtd * tbvendas.vrunt) AS valor_total_vendas
+        FROM tbvendedor
+        JOIN tbvendas ON tbvendas.cdvdd = tbvendedor.cdvdd
+        WHERE tbvendas.status = 'Concluído'
+        GROUP BY tbvendedor.cdvdd
+        HAVING valor_total_vendas = (
+            SELECT MIN(valor_total)
+            FROM (
+                SELECT SUM(tbvendas.qtd * tbvendas.vrunt) AS valor_total
+                FROM tbvendedor
+                JOIN tbvendas ON tbvendas.cdvdd = tbvendedor.cdvdd
+                WHERE tbvendas.status = 'Concluído'
+                GROUP BY tbvendedor.cdvdd
+            ) AS vendas_totais
+        )
+    ) AS vendas ON tbvendedor.cdvdd = vendas.cdvdd;
+        
+--E13- Apresente a query para listar o autor com maior número de livros publicados. O resultado deve conter apenas as colunas codautor, nome, quantidade_publicacoes.
+
+    SELECT tbvendas.cdpro, tbvendas.nmcanalvendas, tbvendas.nmpro, SUM(tbvendas.qtd) AS quantidade_vendas
+    FROM tbvendas
+    WHERE tbvendas.status = 'Concluído'
+      AND (tbvendas.nmcanalvendas = 'Ecommerce' OR tbvendas.nmcanalvendas = 'Matriz')
+    GROUP BY tbvendas.cdpro, tbvendas.nmcanalvendas, tbvendas.nmpro
+    ORDER BY quantidade_vendas ASC
+    LIMIT 10;
+ 
+
+--E14- Apresente a query para listar o nome dos autores com nenhuma publicação. Apresentá-los em ordem crescente.
+
+    SELECT estado, ROUND(AVG(vrunt * qtd), 2) AS gastomedio
+    FROM tbvendas
+    WHERE status = 'Concluído'
+    GROUP BY estado
+    ORDER BY gastomedio DESC;
+
+--E15- Apresente a query para listar os códigos das vendas identificadas como deletadas. Apresente o resultado em ordem crescente.
+    
+    SELECT cdven
+    FROM tbvendas
+    WHERE deletado = 1
+    ORDER BY cdven ASC;
+
+--E16- Apresente a query para listar a quantidade média vendida de cada produto agrupado por estado da federação. As colunas presentes no resultado devem ser estado e nmprod e quantidade_media. Considere arredondar o valor da coluna quantidade_media na quarta casa decimal. Ordene os resultados pelo estado (1º) e nome do produto (2º).
+    
+    SELECT tbvendas.estado, tbvendas.nmpro, ROUND(AVG(tbvendas.qtd), 4) AS quantidade_media
+    FROM tbvendas
+    WHERE tbvendas.status = 'Concluído'
+    GROUP BY tbvendas.estado, tbvendas.nmpro
+    ORDER BY tbvendas.estado ASC, tbvendas.nmpro ASC
+
