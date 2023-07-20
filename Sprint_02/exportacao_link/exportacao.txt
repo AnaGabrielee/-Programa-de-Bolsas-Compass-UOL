@@ -1,9 +1,0 @@
-10 livros mais caros:
-
-https://github.com/AnaGabrielee/exportacao/blob/main/exportacao_10_livros_mais_caros.csv
-
-
-5 editoras com maior quantidade de livros na biblioteca:
-
-https://github.com/AnaGabrielee/exportacao/blob/main/exportacao_5_editoras_quantidade_livros.csv
-
