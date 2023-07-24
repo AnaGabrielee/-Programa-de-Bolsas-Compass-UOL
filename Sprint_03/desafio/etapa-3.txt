@@ -1,0 +1,2 @@
+Ator/atrizes com a maior media de faturamento por filme:
+Anthony Daniels: 451.84
