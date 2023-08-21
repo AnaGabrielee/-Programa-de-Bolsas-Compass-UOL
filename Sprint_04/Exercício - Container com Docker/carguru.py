@@ -5,5 +5,4 @@ carros = ['Chevrolet Agile', 'Chevrolet C-10', 'Chevrolet Camaro', 'Chevrolet Ca
 
 random_carros = random.choice(carros)
 
-print('Você deve dirigir um ' + random_carros) 
-
+print('Você deve dirigir um ' + random_carros)
