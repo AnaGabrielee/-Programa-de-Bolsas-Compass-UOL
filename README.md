@@ -4,7 +4,6 @@
 
 Olá 👋! Me chamo Ana Gabriele e irei fazer uma breve apresentação sobre mim.
 
-![eu](img/euuu.jpg)
 
 Abaixo estão algumas informações:
 
